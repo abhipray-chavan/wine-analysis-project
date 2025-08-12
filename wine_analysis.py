@@ -57,10 +57,67 @@ sns.set_style('dark')
 # plt.show()
 
 #selecting only the numeric columns
-numeric_columns = df.select_dtypes(include=['number'])
+# numeric_columns = df.select_dtypes(include=['number'])
 
 #creating a correlation heatmap 
-plt.figure(figsize=(10, 6))
-sns.heatmap(numeric_columns.corr(), annot=True, cmap='coolwarm')
-plt.title('Correlation Heatmap')
-plt.show()
+# plt.figure(figsize=(10, 6))
+# sns.heatmap(numeric_columns.corr(), annot=True, cmap='coolwarm')
+# plt.title('Correlation Heatmap')
+# plt.show()
+
+df['quality_label'] = df['quality'].apply(lambda x: 'good' if x >=7 else 'bad')
+# print(df['quality_label'].value_counts)
+
+# preparing data for the model 
+X = df.drop(['quality', 'quality_label'], axis=1)
+y = df['quality_label']
+
+# applying one hot encoding to non numeric datatypes 
+X = pd.get_dummies(X, columns=['wine_type'])
+
+# model 
+from sklearn.model_selection import train_test_split
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
+
+# model = DecisionTreeClassifier(random_state=42)
+# model.fit(X_train, y_train)
+
+# y_pred = model.predict(X_test)
+
+# print('Accuracy: ', accuracy_score(y_test, y_pred))
+# print('Classification Report: ', classification_report(y_test, y_pred))
+# print('Confusion Matrix: ', confusion_matrix(y_test, y_pred))
+
+# sns.heatmap(confusion_matrix(y_test, y_pred), annot=True, cmap='coolwarm')
+# plt.title('Confusion Matrix')
+# plt.show()
+
+# using class weight to handle the imbalance 
+
+# balanced_model = DecisionTreeClassifier(class_weight='balanced', random_state=42)
+# balanced_model.fit(X_train, y_train)
+
+# y_pred = balanced_model.predict(X_test)
+
+# print('Accuracy: ', accuracy_score(y_test, y_pred))
+# print('Classification Report: ', classification_report(y_test, y_pred))
+# print('Confusion Matrix: ', confusion_matrix(y_test, y_pred))
+
+# sns.heatmap(confusion_matrix(y_test, y_pred), annot=True, cmap='coolwarm')
+# plt.title('Confusion Matrix')
+# plt.show()
+
+# using RandomForest for improved scores 
+from sklearn.ensemble import RandomForestClassifier
+
+rf_model = RandomForestClassifier(random_state=42)
+rf_model.fit(X_train, y_train)
+
+y_pred = rf_model.predict(X_test)
+
+print('Accuracy: ', accuracy_score(y_test, y_pred))
+print('Classification Report: ', classification_report(y_test, y_pred))
+print('Confusion Matrix: ', confusion_matrix(y_test, y_pred))
