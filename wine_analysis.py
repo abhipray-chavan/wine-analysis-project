@@ -1,4 +1,6 @@
 import pandas as pd 
+import matplotlib.pyplot as plt
+import seaborn as sns
 
 #importing the dataset
 whitewine_filepath = 'data/winequality-white.csv'
@@ -25,4 +27,40 @@ duplicate_rows = df.duplicated()
 
 df = df.drop_duplicates()
 
+#exploratory data analysis 
+sns.set_style('dark')
+# print(df.groupby('wine_type').describe())
 
+# a countplot for the quality column
+# plt.figure(figsize=(10, 6))
+# sns.countplot(x='quality', hue='wine_type', data=df, palette={'red': 'red', 'white': 'white'})
+# plt.title('Wine Quality Distribution by Type')
+# plt.xlabel('Quality')
+# plt.ylabel('Count')
+# plt.legend(title = 'Wine Type')
+# plt.show()
+
+# a boxplot for the alcohol column
+# plt.figure(figsize=(10, 6))
+# sns.boxplot(x='wine_type', y='alcohol', data=df, palette={'red': 'red', 'white': 'white'})
+# plt.title('Alcohol Content by Wine Type')
+# plt.xlabel('Wine Type')
+# plt.ylabel('Alcohol Content (%)')
+# plt.show()
+
+# a boxplot for the citric acid column 
+# plt.figure(figsize=(10, 6))
+# sns.boxplot(x='wine_type', y='citric acid', data=df, palette={'red': 'red', 'white': 'white'})
+# plt.title('Citric Acid Content by Wine Type')
+# plt.xlabel('Wine Type')
+# plt.ylabel('Citric Acid Content (%)')
+# plt.show()
+
+#selecting only the numeric columns
+numeric_columns = df.select_dtypes(include=['number'])
+
+#creating a correlation heatmap 
+plt.figure(figsize=(10, 6))
+sns.heatmap(numeric_columns.corr(), annot=True, cmap='coolwarm')
+plt.title('Correlation Heatmap')
+plt.show()
